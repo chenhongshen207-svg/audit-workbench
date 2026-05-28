@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="审计工作台 - 审计流程、各科目程序、审计工具、底稿模板、准则速查">
+<title>审计工作台</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0e17;--bg-card:#111827;--bg-card2:#1a1f2e;--primary:#22c55e;--primary2:#16a34a;--accent:#3b82f6;--gold:#e8b84b;--text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;--border:rgba(255,255,255,0.06);--radius:16px;--radius-sm:10px;--font:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:10px 5%;display:flex;justify-content:space-between;align-items:center;background:rgba(10,14,23,0.82);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{font-size:1.3rem;font-weight:700;color:var(--primary);text-decoration:none}
+.nav-logo span{color:var(--text)}
+.nav-links{display:flex;gap:8px;list-style:none;flex-wrap:wrap}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:0.75rem;transition:all 0.3s;padding:4px 8px;border-radius:6px}
+.nav-links a:hover,.nav-links a.active{color:var(--primary);background:rgba(34,197,94,0.08)}
+.section{padding:50px 5%;max-width:1100px;margin:0 auto}
+.section-title{text-align:center;margin-bottom:24px}
+.section-title h2{font-size:clamp(1.3rem,2.5vw,1.8rem);font-weight:700}
+.section-title h2 span{color:var(--primary)}
+.section-title p{color:var(--text2);font-size:0.85rem}
+.hero{text-align:center;padding:14vh 5% 6vh;background:radial-gradient(ellipse at 50% 40%,#0f1a12 0%,#0a0e17 50%,#08060f 100%)}
+.hero h1{font-size:clamp(2rem,4vw,3rem);font-weight:800;margin-bottom:6px}
+.hero h1 span{color:var(--primary)}
+.hero p{color:var(--text2);max-width:550px;margin:0 auto 16px;font-size:0.88rem}
+.module-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;max-width:900px;margin:0 auto}
+.module-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:18px;text-align:center;cursor:pointer;transition:all 0.3s;text-decoration:none;color:var(--text)}
+.module-card:hover{transform:translateY(-3px);border-color:rgba(34,197,94,0.2)}
+.module-card .icon{font-size:1.8rem;margin-bottom:6px}
+.module-card h3{font-size:0.9rem;margin-bottom:3px}
+.module-card p{color:var(--text2);font-size:0.75rem;line-height:1.4}
+.subnav{display:flex;gap:6px;justify-content:center;margin-bottom:20px;flex-wrap:wrap}
+.subnav-item{padding:6px 14px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-size:0.78rem;transition:all 0.3s}
+.subnav-item.active,.subnav-item:hover{border-color:var(--primary);color:var(--primary);background:rgba(34,197,94,0.08)}
+.content-area{max-width:900px;margin:0 auto}
+.content-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:20px;margin-bottom:12px;transition:all 0.3s}
+.content-card:hover{border-color:rgba(34,197,94,0.12)}
+.content-card h3{font-size:0.9rem;color:var(--primary);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.content-card .meta{font-size:0.72rem;color:var(--text3);margin-bottom:6px}
+.content-card p,.content-card li{color:var(--text2);font-size:0.83rem;line-height:1.6}
+.content-card ul{list-style:none;padding:0}
+.content-card ul li{padding:3px 0;padding-left:14px;position:relative}
+.content-card ul li::before{content:'▸';position:absolute;left:0;color:var(--primary)}
+.step-flow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:16px 0}
+.step-item{background:var(--bg-card2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;text-align:center;min-width:120px;flex:1}
+.step-item .num{font-size:1.2rem;font-weight:700;color:var(--primary)}
+.step-item .label{font-size:0.78rem;color:var(--text2);margin-top:2px}
+.step-item .arrow{color:var(--text3);font-size:1.2rem}
+.calc-group{background:var(--bg-card);border-radius:var(--radius-sm);padding:18px;margin-bottom:12px}
+.calc-group h3{color:var(--primary);font-size:0.9rem;margin-bottom:10px}
+.calc-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:0.82rem}
+.calc-row label{color:var(--text2)}
+.calc-row input{width:110px;padding:5px 8px;border-radius:5px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:0.8rem;outline:none;text-align:right}
+.calc-row input:focus{border-color:var(--primary)}
+.calc-row select{padding:5px 8px;border-radius:5px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:0.8rem;outline:none}
+.calc-result{padding:12px 16px;background:var(--bg-card2);border-radius:8px;margin-top:10px;text-align:center}
+.calc-result .val{font-size:1.3rem;font-weight:700;color:var(--primary)}
+.calc-result .desc{font-size:0.78rem;color:var(--text3)}
+.checklist-progress{height:6px;background:var(--bg-card2);border-radius:3px;overflow:hidden;margin-bottom:12px}
+.checklist-progress .fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:3px;transition:width 0.5s;width:0%}
+.checklist-item{display:flex;align-items:flex-start;gap:8px;padding:8px 12px;background:var(--bg-card);border:1px solid var(--border);border-radius:6px;margin-bottom:4px;cursor:pointer}
+.checklist-item:hover{background:rgba(34,197,94,0.03)}
+.checklist-item input[type=checkbox]{margin-top:4px;width:14px;height:14px;accent-color:var(--primary);cursor:pointer;flex-shrink:0}
+.checklist-item .label{font-size:0.82rem;color:var(--text);flex:1}
+.checklist-item.done .label{color:var(--text3);text-decoration:line-through}
+.tag{display:inline-block;padding:1px 8px;border-radius:3px;font-size:0.68rem;font-weight:600;margin-right:4px}
+.tag-green{background:rgba(34,197,94,0.15);color:var(--primary)}
+.tag-blue{background:rgba(59,130,246,0.15);color:var(--accent)}
+.tag-gold{background:rgba(232,184,75,0.15);color:var(--gold)}
+.tag-red{background:rgba(239,68,68,0.15);color:#ef4444}
+.footer{text-align:center;padding:24px 5%;border-top:1px solid var(--border);color:var(--text3);font-size:0.78rem}
+.hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:20px;height:2px;background:var(--text);border-radius:2px}
+@media(max-width:860px){
+  .hamburger{display:flex}
+  .nav-links{display:none}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(10,14,23,0.95);padding:16px;border-bottom:1px solid var(--border)}
+  .step-flow{flex-direction:column}
+  .step-item{min-width:auto}
+}
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <a href="#" class="nav-logo">审计<span>工作台</span></a>
+  <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="#" class="active" onclick="scrollToTop()">首页</a></li>
+    <li><a href="#" onclick="scrollToSection('process')">审计流程</a></li>
+    <li><a href="#" onclick="scrollToSection('accounts')">科目审计</a></li>
+    <li><a href="#" onclick="scrollToSection('tools')">审计工具</a></li>
+    <li><a href="#" onclick="scrollToSection('standards')">准则速查</a></li>
+    <li><a href="#" onclick="scrollToSection('glossary')">术语</a></li>
+    <li><a href="#" onclick="scrollToSection('checklist')">Checklist</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <h1>审计<span>工作台</span></h1>
+  <p>审计流程 · 各科目审计程序 · 重要性计算器 · 审计准则 · 底稿模板 · 中英术语</p>
+  <div class="module-grid">
+    <div class="module-card" onclick="scrollToSection('process')"><div class="icon">📋</div><h3>审计流程</h3><p>从计划到出具报告的完整流程</p></div>
+    <div class="module-card" onclick="scrollToSection('accounts')"><div class="icon">📊</div><h3>科目审计</h3><p>各会计科目审计程序速查</p></div>
+    <div class="module-card" onclick="scrollToSection('tools')"><div class="icon">🧮</div><h3>审计工具</h3><p>重要性、风险模型、样本量</p></div>
+    <div class="module-card" onclick="scrollToSection('standards')"><div class="icon">📜</div><h3>准则速查</h3><p>审计准则核心要点</p></div>
+    <div class="module-card" onclick="scrollToSection('glossary')"><div class="icon">📖</div><h3>审计术语</h3><p>中英对照 + 解释</p></div>
+    <div class="module-card" onclick="scrollToSection('checklist')"><div class="icon">✅</div><h3>Checklist</h3><p>年审/预审准备清单</p></div>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="section-title"><h2>审计<span>流程</span></h2><p>财务报表审计从开始到结束的完整流程</p></div>
+  <div class="step-flow">
+    <div class="step-item"><div class="num">1</div><div class="label">业务承接</div></div>
+    <div class="step-item"><div class="num">2</div><div class="label">风险评估</div></div>
+    <div class="step-item"><div class="num">3</div><div class="label">计划制定</div></div>
+    <div class="step-item"><div class="num">4</div><div class="label">控制测试</div></div>
+    <div class="step-item"><div class="num">5</div><div class="label">实质性程序</div></div>
+    <div class="step-item"><div class="num">6</div><div class="label">完成阶段</div></div>
+    <div class="step-item"><div class="num">7</div><div class="label">出具报告</div></div>
+  </div>
+  <div id="processContent" class="content-area"></div>
+</section>
+
+<section class="section" id="accounts">
+  <div class="section-title"><h2>科目<span>审计</span></h2><p>各会计科目的核心审计程序与底稿要点</p></div>
+  <div class="subnav" id="accountNav"></div>
+  <div class="content-area" id="accountContent"></div>
+</section>
+
+<section class="section" id="tools">
+  <div class="section-title"><h2>审计<span>工具</span></h2><p>重要性水平计算 · 审计风险模型</p></div>
+  <div style="max-width:600px;margin:0 auto" id="toolContent"></div>
+</section>
+
+<section class="section" id="standards">
+  <div class="section-title"><h2>审计准则<span>速查</span></h2><p>中国注册会计师审计准则核心要点</p></div>
+  <div class="content-area" id="standardsContent"></div>
+</section>
+
+<section class="section" id="glossary">
+  <div class="section-title"><h2>审计术语<span>中英对照</span></h2><p>点击展开详细解释，搜索快速定位</p></div>
+  <input class="subnav-item" style="width:100%;max-width:400px;margin:0 auto 16px;display:block;padding:8px 14px" id="glossarySearch" placeholder="搜索术语（中文/英文）..." oninput="renderGlossary()">
+  <div class="content-area" id="glossaryContent"></div>
+</section>
+
+<section class="section" id="checklist">
+  <div class="section-title"><h2>年审<span>Checklist</span></h2><p>跟着清单一步步完成，进度自动保存</p></div>
+  <div class="checklist-progress" id="clProgress"><div class="fill" id="clFill"></div></div>
+  <div style="max-width:600px;margin:0 auto" id="checklistContent"></div>
+</section>
+
+<footer class="footer"><p>审计工作台 — 审计实务学习与参考工具</p></footer>
+
+<script>
+const processData = [
+  { phase: '业务承接', steps: [
+    '了解被审计单位及其环境（行业、监管、业务模式）',
+    '评估审计风险（是否承接）',
+    '独立性检查（是否存在利益冲突）',
+    '签订审计业务约定书',
+    '组建项目团队（合伙人+经理+senior+staff）'
+  ]},
+  { phase: '风险评估', steps: [
+    '了解内部控制制度（控制环境、风险评估、信息系统等五要素）',
+    '执行分析性程序（趋势分析、比率分析）',
+    '识别重大错报风险（财务报表层面 + 认定层面）',
+    '评估固有风险和控制风险',
+    '确定重要性水平（PM + SAD + TE）'
+  ]},
+  { phase: '计划制定', steps: [
+    '制定总体审计策略（审计范围、时间安排、资源分配）',
+    '制定具体审计计划（审计程序的性质、时间安排和范围）',
+    '分配项目组成员工作',
+    '确定关键审计事项',
+    '与治理层/管理层沟通审计计划'
+  ]},
+  { phase: '控制测试', steps: [
+    '测试销售与收款循环内部控制',
+    '测试采购与付款循环内部控制',
+    '测试生产与存货循环内部控制',
+    '测试货币资金内部控制',
+    '评估控制风险（控制是否有效、是否依赖）'
+  ]},
+  { phase: '实质性程序', steps: [
+    '实质性分析程序（各科目趋势和比率分析）',
+    '细节测试（检查、函证、盘点、重新计算等）',
+    '各科目审计（货币资金、应收/应付、存货、固产、收入等）',
+    '关联方交易识别与审计',
+    '期后事项、或有事项、持续经营评估'
+  ]},
+  { phase: '完成阶段', steps: [
+    '编制审计差异调整汇总',
+    '与治理层/管理层沟通审计发现',
+    '取得管理层声明书',
+    '复核审计工作底稿（三级复核）',
+    '评价审计证据充分适当性'
+  ]},
+  { phase: '出具报告', steps: [
+    '确定审计意见类型（无保留/保留/否定/无法表示）',
+    '起草审计报告（含关键审计事项段）',
+    '完成审计底稿归档（报告日起60天内）',
+    '签字注册会计师签章',
+    '出具正式审计报告'
+  ]}
+];
+
+function renderProcess() {
+  document.getElementById('processContent').innerHTML = processData.map(p => `
+    <div class="content-card">
+      <h3>${p.phase}</h3>
+      <ul>${p.steps.map(s => `<li>${s}</li>`).join('')}</ul>
+    </div>`).join('');
+}
+
+const accountData = [
+  { id: 'cash', name: '货币资金', items: [
+    '获取银行存款明细表，核对银行对账单与账面余额',
+    '对银行存款（含定期存款）进行函证，包括零余额账户和已销户账户',
+    '对库存现金实施突击盘点（如有多个存放点，同时进行）',
+    '检查大额银行流水（抽选单笔金额超过TE的交易）',
+    '检查银行存款调节表（关注长期未达账项）',
+    '测试银行余额调节表的编制和审核控制',
+    '检查受限资金（保证金、冻结资金等）',
+    '检查银行存款质押、担保情况',
+    '检查外币资金的折算是否正确',
+    '核对现金流量表与现金余额的一致性'
+  ]},
+  { id: 'ar', name: '应收账款', items: [
+    '获取应收账款明细表，复核账龄分析',
+    '对重要应收账款进行函证（金额大+账龄长优先）',
+    '对未回函的客户执行替代程序（检查期后回款、发票、合同）',
+    '测试坏账准备的计提是否充分（预期信用损失模型）',
+    '检查大额应收账款期后回款情况',
+    '检查应收账款转让/保理/证券化等特殊事项',
+    '分析应收账款周转率，与历史数据和行业对比',
+    '检查关联方应收账款及交易背景',
+    '检查应收账款分类是否正确（应收账款vs合同资产）',
+    '核对销售收入与应收账款的勾稽关系'
+  ]},
+  { id: 'inv', name: '存货', items: [
+    '获取存货明细表，复核存货构成和库龄',
+    '实施存货监盘（观察盘点程序、执行抽盘）',
+    '对存货跌价准备进行测试（可变现净值评估）',
+    '检查存货入库和出库的截止性测试',
+    '分析存货周转率，与历史数据和行业对比',
+    '检查委托加工物资、在途物资的归属',
+    '检查存货的质押、抵押情况',
+    '检查成本核算方法（先进先出/加权平均）的合理性',
+    '测试生产成本计算的准确性（料工费归集和分配）',
+    '检查存货跌价准备的冲回处理是否正确'
+  ]},
+  { id: 'fa', name: '固定资产', items: [
+    '获取固定资产明细表，核对卡片账和总账',
+    '实施固定资产抽盘（关注重大新增和处置）',
+    '检查折旧政策和方法是否合理（年限、残值、方法）',
+    '重新计算折旧费用的准确性',
+    '检查固定资产减值迹象并测试减值准备',
+    '检查资本性支出和费用性支出的划分是否正确',
+    '检查在建工程转固的时点是否准确',
+    '检查固定资产的权属证明（房产证、车辆登记证等）',
+    '检查固定资产处置和报废的处理',
+    '检查融资租赁/经营租赁的分类是否正确'
+  ]},
+  { id: 'rev', name: '营业收入', items: [
+    '获取收入明细表，按产品/地区/月度分析波动',
+    '实施收入截止性测试（资产负债表日前后各两周）',
+    '检查主要客户的销售合同，评估收入确认时点',
+    '执行收入细节测试（抽选大额交易，核对合同+签收单+发票+回款）',
+    '分析毛利率波动，与历史期和同行业比较',
+    '检查销售退回和折让的处理',
+    '检查附有销售退回条款的收入的会计处理',
+    '识别关联方销售交易',
+    '测试收入相关的IT系统控制（ITGC+ITAC）',
+    '对应收账款周转天数进行分析'
+  ]},
+  { id: 'cost', name: '营业成本', items: [
+    '获取成本明细表，分析各成本构成的变化',
+    '检查成本核算方法（品种法/分批法/分步法）的合理性',
+    '分析毛利率的月度波动趋势，识别异常',
+    '执行成本截止性测试（入库和出库日期）',
+    '检查材料成本差异的分摊是否合理',
+    '检查直接人工和制造费用的归集和分配',
+    '检查存货盘点差异对成本的影响',
+    '分析成本与收入的配比关系'
+  ]},
+  { id: 'ap', name: '应付账款', items: [
+    '获取应付账款明细表，复核账龄分析',
+    '对重要供应商进行函证',
+    '执行应付账款截止性测试（关注资产负债表日前后的入库和发票）',
+    '检查大额应付账款的期后付款情况',
+    '检查未入账负债（搜索未记录的应付账款）',
+    '分析应付账款周转天数，与历史比较',
+    '检查关联方应付账款及交易背景',
+    '检查应付账款分类是否正确（应付账款vs其他应付款）'
+  ]},
+  { id: 'tax', name: '税务审计', items: [
+    '检查企业所得税的计算和计提是否正确',
+    '检查增值税的申报和缴纳情况',
+    '检查递延所得税资产/负债的确认是否合理',
+    '检查各项税费的截止性测试',
+    '检查税收优惠政策的适用是否正确',
+    '评估税务风险（转让定价、跨境交易等）',
+    '检查以前年度税务调整的后续处理',
+    '获取税务申报表和纳税凭证，核对账面数据'
+  ]}
+];
+
+let currentAccount = 'cash';
+
+function renderAccountNav() {
+  document.getElementById('accountNav').innerHTML = accountData.map(a =>
+    `<span class="subnav-item ${a.id === currentAccount ? 'active' : ''}" onclick="switchAccount('${a.id}')">${a.name}</span>`
+  ).join('');
+}
+
+function switchAccount(id) {
+  currentAccount = id;
+  renderAccountNav();
+  renderAccount();
+}
+
+function renderAccount() {
+  const a = accountData.find(x => x.id === currentAccount);
+  if(!a) return;
+  document.getElementById('accountContent').innerHTML = `
+    <div style="background:var(--bg-card2);border-radius:8px;padding:12px 16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:0.85rem;color:var(--primary);font-weight:600">${a.name} — 核心审计程序</span>
+      <span style="font-size:0.7rem;color:var(--text3)">共 ${a.items.length} 项</span>
+    </div>
+    ${a.items.map((s, i) => `<div class="content-card"><h3>程序 ${i+1}</h3><p>${s}</p></div>`).join('')}
+  `;
+}
+
+function renderTools() {
+  document.getElementById('toolContent').innerHTML = `
+    <div class="calc-group">
+      <h3>🧮 重要性水平计算器</h3>
+      <div class="calc-row"><label>基准指标</label>
+        <select id="baseMetric" onchange="calcMateriality()">
+          <option value="revenue">营业收入</option>
+          <option value="profit" selected>利润总额</option>
+          <option value="asset">总资产</option>
+          <option value="equity">净资产</option>
+        </select>
+      </div>
+      <div class="calc-row"><label>基准金额（万元）</label><input id="baseAmount" type="number" value="50000" oninput="calcMateriality()"></div>
+      <div class="calc-row"><label>比例范围</label><span style="color:var(--text2);font-size:0.8rem" id="pctRange">5%-10%</span></div>
+      <div class="calc-result">
+        <div class="val" id="pmVal">2,500</div><div class="desc">整体重要性水平（PM）万元</div>
+        <div style="margin-top:8px;font-size:0.8rem;color:var(--text2)">实际执行重要性（TE）= PM × 50%-75%：<strong style="color:var(--gold)" id="teVal">1,250-1,875</strong> 万元</div>
+        <div style="font-size:0.8rem;color:var(--text2)">明显微小错报（SAD）= PM × 5%：<strong style="color:var(--gold)" id="sadVal">125</strong> 万元</div>
+      </div>
+    </div>
+    <div class="calc-group">
+      <h3>⚠️ 审计风险模型</h3>
+      <div class="calc-row"><label>固有风险（IR）</label>
+        <select id="irLevel" onchange="calcRisk()">
+          <option value="0.5">低（50%）</option>
+          <option value="0.8" selected>中（80%）</option>
+          <option value="1.2">高（120%）</option>
+        </select>
+      </div>
+      <div class="calc-row"><label>控制风险（CR）</label>
+        <select id="crLevel" onchange="calcRisk()">
+          <option value="0.3">低（30%）</option>
+          <option value="0.6" selected>中（60%）</option>
+          <option value="1.0">高（100%）</option>
+        </select>
+      </div>
+      <div class="calc-row"><label>审计风险（AR）</label>
+        <select id="arLevel" onchange="calcRisk()">
+          <option value="0.01">低（1%）</option>
+          <option value="0.05" selected>中（5%）</option>
+          <option value="0.1">高（10%）</option>
+        </select>
+      </div>
+      <div class="calc-result">
+        <div class="desc">可接受的检查风险（DR）</div>
+        <div class="val" id="drVal">10.4%</div>
+        <div style="margin-top:6px;font-size:0.78rem;color:var(--text2)" id="drInterpret">DR = AR / (IR × CR) = 5% / (80% × 60%)</div>
+      </div>
+    </div>
+    <div class="calc-group">
+      <h3>📐 样本量参考</h3>
+      <p style="color:var(--text2);font-size:0.8rem;margin-bottom:8px">根据预期风险和重要性水平，建议抽样规模：</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+        <div style="background:var(--bg-card2);padding:12px;border-radius:8px;text-align:center">
+          <div style="font-size:1rem;font-weight:700;color:var(--primary)">25-40</div>
+          <div style="font-size:0.7rem;color:var(--text3)">控制测试（笔）</div>
+        </div>
+        <div style="background:var(--bg-card2);padding:12px;border-radius:8px;text-align:center">
+          <div style="font-size:1rem;font-weight:700;color:var(--accent)">20-60</div>
+          <div style="font-size:0.7rem;color:var(--text3)">细节测试（笔）</div>
+        </div>
+        <div style="background:var(--bg-card2);padding:12px;border-radius:8px;text-align:center">
+          <div style="font-size:1rem;font-weight:700;color:var(--gold)">30-45</div>
+          <div style="font-size:0.7rem;color:var(--text3)">函证（封）</div>
+        </div>
+      </div>
+    </div>
+  `;
+  calcMateriality();
+  calcRisk();
+}
+
+function calcMateriality() {
+  const metric = document.getElementById('baseMetric').value;
+  const amount = parseFloat(document.getElementById('baseAmount').value) || 0;
+  const rates = { revenue: [0.005, 0.01], profit: [0.05, 0.1], asset: [0.005, 0.01], equity: [0.01, 0.05] };
+  const [rLow, rHigh] = rates[metric];
+  const pctMap = { revenue: '0.5%-1%', profit: '5%-10%', asset: '0.5%-1%', equity: '1%-5%' };
+  document.getElementById('pctRange').textContent = pctMap[metric];
+  const pm = Math.round(amount * (rLow + rHigh) / 2);
+  document.getElementById('pmVal').textContent = pm.toLocaleString();
+  document.getElementById('teVal').textContent = `${Math.round(pm*0.5).toLocaleString()}-${Math.round(pm*0.75).toLocaleString()}`;
+  document.getElementById('sadVal').textContent = Math.round(pm*0.05).toLocaleString();
+}
+
+function calcRisk() {
+  const ir = parseFloat(document.getElementById('irLevel').value);
+  const cr = parseFloat(document.getElementById('crLevel').value);
+  const ar = parseFloat(document.getElementById('arLevel').value);
+  const dr = ar / (ir * cr);
+  document.getElementById('drVal').textContent = (dr*100).toFixed(1) + '%';
+  document.getElementById('drInterpret').textContent = `DR = AR / (IR × CR) = ${ar*100}% / (${ir*100}% × ${cr*100}%)`;
+}
+
+const standardsData = [
+  { id: '1101', name: 'CAS 1101 — 财务报表审计的目标和一般原则', key: '审计目标是对财务报表不存在重大错报获取合理保证；合理保证是高水平的保证但不是绝对保证' },
+  { id: '1111', name: 'CAS 1111 — 审计业务约定书', key: '审计业务约定书是记载双方权利义务的法律文件；需在开始审计前签署；内容包括审计目标、范围、责任、报告形式等' },
+  { id: '1121', name: 'CAS 1121 — 对财务报表审计实施的质量控制', key: '项目合伙人负总责；需实施质量控制程序（独立性、人员、咨询、监控）' },
+  { id: '1131', name: 'CAS 1131 — 审计工作底稿', key: '底稿应在报告日后60天内归档；至少保存10年；格式规范、要素完整' },
+  { id: '1141', name: 'CAS 1141 — 财务报表审计中与舞弊相关的责任', key: '审计师有责任识别和评估舞弊导致的重大错报风险；舞弊三角：压力、机会、合理化' },
+  { id: '1151', name: 'CAS 1151 — 与治理层的沟通', key: '必须与治理层沟通：审计师责任、审计计划、审计发现、独立性等；沟通形式可以是书面或口头' },
+  { id: '1201', name: 'CAS 1201 — 计划审计工作', key: '包括总体审计策略和具体审计计划；在审计过程中可根据情况修订' },
+  { id: '1211', name: 'CAS 1211 — 了解被审计单位及其环境并评估重大错报风险', key: '了解行业/监管/业务模式/内部控制；识别和评估财报层面和认定层面的重大错报风险' },
+  { id: '1231', name: 'CAS 1231 — 针对评估的重大错报风险采取的应对措施', key: '根据评估风险设计进一步审计程序（控制测试+实质性程序）；风险越高，越需要期末而非期中程序' },
+  { id: '1301', name: 'CAS 1301 — 审计证据', key: '审计证据的充分性（数量）和适当性（质量）；外部证据 > 内部证据；原件 > 复印件' },
+  { id: '1312', name: 'CAS 1312 — 函证', key: '银行存款必须函证；应收账款原则上应函证；未回函需执行替代程序；保持对函证过程的控制' },
+  { id: '1313', name: 'CAS 1313 — 分析程序', key: '用于风险评估、实质性程序和总体复核；与预期比较，识别异常波动' },
+  { id: '1314', name: 'CAS 1314 — 审计抽样', key: '样本设计要考虑审计目的和总体；抽样风险和非抽样风险；统计抽样vs非统计抽样' },
+  { id: '1321', name: 'CAS 1321 — 审计会计估计（包括公允价值会计估计）', key: '评价管理层估计方法的合理性；测试估计过程的运行；考虑期后事项' },
+  { id: '1324', name: 'CAS 1324 — 持续经营', key: '评估管理层对持续经营的评估；如存在重大疑虑，考虑对审计意见的影响' },
+  { id: '1401', name: 'CAS 1401 — 对集团财务报表审计的特殊考虑', key: '集团项目组对组成部分注册会计师的工作实施指导/监督/复核' },
+  { id: '1411', name: 'CAS 1411 — 利用内部审计人员的工作', key: '可依赖内部审计工作但需评价其客观性和专业能力；不能替代外部审计程序' },
+  { id: '1501', name: 'CAS 1501 — 审计意见', key: '无保留意见：不存在重大错报；保留意见：存在重大但不广泛的错报；否定意见：存在重大且广泛的错报；无法表示意见：存在重大且广泛的受限' },
+  { id: '1521', name: 'CAS 1521 — 关键审计事项', key: '上市公司审计报告需包含关键审计事项段；选择与治理层沟通过的最重要事项' }
+];
+
+function renderStandards() {
+  document.getElementById('standardsContent').innerHTML = standardsData.map(s => `
+    <div class="content-card">
+      <h3>${s.name}</h3>
+      <p>${s.key}</p>
+    </div>`).join('');
+}
+
+const glossaryData = [
+  { en: 'Materiality', cn: '重要性', def: '财务报表错报的严重程度足以影响使用者的经济决策。审计师需确定整体重要性（PM）、实际执行重要性（TE）和明显微小错报（SAD）。' },
+  { en: 'Audit Risk', cn: '审计风险', def: '财务报表存在重大错报而审计师发表不恰当审计意见的风险。审计风险 = 固有风险 × 控制风险 × 检查风险。' },
+  { en: 'Substantive Procedures', cn: '实质性程序', def: '用以发现认定层次重大错报的审计程序。包括实质性分析程序和细节测试（检查、函证、盘点、重新计算等）。' },
+  { en: 'Tests of Controls', cn: '控制测试', def: '测试内部控制运行有效性的审计程序。包括询问、观察、检查和重新执行。' },
+  { en: 'Confirmation', cn: '函证', def: '审计师直接向第三方发函以获取证据的程序。最常见的是银行函证和应收账款函证。' },
+  { en: 'Physical Inventory Count', cn: '存货监盘', def: '审计师在现场观察客户盘点存货并实施抽盘。监盘不能替代存货盘点本身。' },
+  { en: 'Agreed-Upon Procedures', cn: '约定程序', def: '审计师按照与客户约定好的程序执行特定工作，报告仅反映发现的事实。' },
+  { en: 'Subsequent Events', cn: '期后事项', def: '资产负债表日后发生的事项。分为调整事项（已存在情况）和非调整事项（新情况），处理方式不同。' },
+  { en: 'Going Concern', cn: '持续经营', def: '假定企业在可预见的将来继续经营。如存在持续经营重大疑虑，需考虑对审计意见的影响。' },
+  { en: 'Analytical Procedures', cn: '分析程序', def: '通过财务与非财务信息的比较和关系分析来识别异常波动或关系的审计程序。' },
+  { en: 'Audit Sampling', cn: '审计抽样', def: '从总体中选取样本并据此推断总体的审计方法。包括统计抽样和非统计抽样。' },
+  { en: 'Audit Evidence', cn: '审计证据', def: '审计师获取的用于支持审计意见的信息。需满足充分性（数量）和适当性（质量）的要求。' },
+  { en: 'Working Papers', cn: '工作底稿', def: '审计师执行审计工作的记录。包括审计程序、获取的证据和审计结论。底稿需在60天内归档，保存10年。' },
+  { en: 'Management Representation', cn: '管理层声明', def: '管理层对审计师作出的书面陈述。是审计证据之一，但不能替代其他审计程序。' },
+  { en: 'Due Diligence', cn: '尽职调查', def: '在企业并购、投资等交易中，对目标公司进行全面的法律、财务、业务审查。' },
+  { en: 'Internal Control', cn: '内部控制', def: '由治理层/管理层/员工实施的，为实现控制目标（经营/报告/合规）提供合理保证的过程。COSO五要素：控制环境、风险评估、控制活动、信息与沟通、监控。' },
+  { en: 'Control Environment', cn: '控制环境', def: '内部控制的基调，包括诚信和道德价值观、治理层的参与、管理层的理念、组织架构、权力和责任的分配、人力资源政策和实务。' },
+  { en: 'Significant Risk', cn: '重大风险', def: '需要特别审计考虑的重大错报风险。通常与管理层的舞弊、非常规交易或需要重大判断的交易有关。' },
+  { en: 'Professional Skepticism', cn: '职业怀疑', def: '审计师应当以质疑的思维方式评价审计证据，对相互矛盾的证据保持警觉，不轻易相信管理层的解释。' },
+  { en: 'Engagement Quality Control Review', cn: '项目质量控制复核', def: '由独立于项目组的人员在出具报告前执行的质量控制复核。对上市公司审计业务强制要求。' },
+  { en: 'Modified Opinion', cn: '非无保留意见', def: '包括保留意见、否定意见和无法表示意见。当财务报表存在重大错报或审计范围受限时出具。' },
+  { en: 'Key Audit Matters', cn: '关键审计事项', def: '审计师认为本期审计中最为重要的事项。在审计报告中单独列示。适用于上市公司审计。' },
+  { en: 'Walk-Through Test', cn: '穿行测试', def: '选取一笔交易从开始到结束追踪其在整个业务流程中的处理过程，以了解内部控制的设计和执行。' },
+  { en: 'Roll-Forward', cn: '滚存测试', def: '将期中测试的结论延伸到期末的程序。通过测试期中到期末之间的交易来更新审计证据。' }
+];
+
+function renderGlossary() {
+  const q = (document.getElementById('glossarySearch').value || '').toLowerCase();
+  const filtered = glossaryData.filter(g =>
+    g.cn.includes(q) || g.en.toLowerCase().includes(q) || g.def.includes(q)
+  );
+  document.getElementById('glossaryContent').innerHTML = filtered.map(g => `
+    <div class="content-card">
+      <h3><span class="tag tag-blue">${g.en}</span><span class="tag tag-green">${g.cn}</span></h3>
+      <p>${g.def}</p>
+    </div>`).join('');
+}
+
+const checklistData = [
+  { phase: '预审准备', items: ['确认审计业务约定书已签署', '组建项目团队并分工', '了解被审计单位最新经营情况', '获取上年底稿和本期初数据', '制定总体审计策略', '通知客户提供资料清单', '预订出差行程和住宿', '发送预审/年审通知'] },
+  { phase: '风险评估', items: ['执行初步分析性程序', '了解本期内控变化', '识别重大错报风险', '确定重要性水平', '更新审计计划', '与经理/合伙人讨论风险'] },
+  { phase: '控制测试', items: ['测试销售收款循环', '测试采购付款循环', '测试货币资金循环', '测试人力工薪循环', '测试存货生产循环', '评估控制风险结论'] },
+  { phase: '实质性程序', items: ['货币资金审计程序', '应收账款函证', '存货监盘', '固定资产抽盘', '收入截止性测试', '应付账款函证', '费用细节测试', '税务科目审计', '关联方交易检查', '期后事项检查'] },
+  { phase: '完成阶段', items: ['编制审计差异汇总', '与客户沟通差异调整', '更新审计策略和风险评价', '取得管理层声明书', '完成底稿三级复核', '评价审计结果', '起草审计报告', '完成底稿归档'] }
+];
+
+function renderChecklist() {
+  const saved = JSON.parse(localStorage.getItem('audit_cl') || '{}');
+  let html = '', total = 0, done = 0;
+  checklistData.forEach(p => {
+    const items = saved[p.phase] || {};
+    html += `<div class="content-card"><h3>${p.phase}</h3>`;
+    p.items.forEach((item, i) => {
+      const c = items[i] || false;
+      if(c) done++;
+      total++;
+      html += `<div class="checklist-item${c?' done':''}" onclick="toggleCL('${p.phase}',${i})">
+        <input type="checkbox"${c?' checked':''}><span class="label">${item}</span>
+      </div>`;
+    });
+    html += `<div style="font-size:0.72rem;color:var(--text3);margin-top:4px">${Object.values(items).filter(Boolean).length}/${p.items.length}</div>`;
+    html += '</div>';
+  });
+  document.getElementById('checklistContent').innerHTML = html;
+  document.getElementById('clFill').style.width = total ? (done/total*100)+'%' : '0%';
+}
+
+function toggleCL(phase, idx) {
+  const saved = JSON.parse(localStorage.getItem('audit_cl') || '{}');
+  if(!saved[phase]) saved[phase] = {};
+  saved[phase][idx] = !saved[phase][idx];
+  localStorage.setItem('audit_cl', JSON.stringify(saved));
+  renderChecklist();
+}
+
+function scrollToSection(id) { document.getElementById(id)?.scrollIntoView({behavior:'smooth'}); }
+function scrollToTop() { window.scrollTo({top:0,behavior:'smooth'}); }
+
+// ===== INIT =====
+renderProcess();
+renderAccountNav();
+renderAccount();
+renderTools();
+renderStandards();
+renderGlossary();
+renderChecklist();
+</script>
+</body>
+</html>
