@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="审计工作台 - 审计流程、各科目程序、审计工具、底稿模板、准则速查">
+<meta name="description" content="审计工作台 - 审计流程、各科目程序、审计工具、底稿模板、准则速查、审计术语">
 <title>审计工作台</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -47,7 +47,6 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:
 .step-item{background:var(--bg-card2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;text-align:center;min-width:120px;flex:1}
 .step-item .num{font-size:1.2rem;font-weight:700;color:var(--primary)}
 .step-item .label{font-size:0.78rem;color:var(--text2);margin-top:2px}
-.step-item .arrow{color:var(--text3);font-size:1.2rem}
 .calc-group{background:var(--bg-card);border-radius:var(--radius-sm);padding:18px;margin-bottom:12px}
 .calc-group h3{color:var(--primary);font-size:0.9rem;margin-bottom:10px}
 .calc-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:0.82rem}
@@ -70,6 +69,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:
 .tag-blue{background:rgba(59,130,246,0.15);color:var(--accent)}
 .tag-gold{background:rgba(232,184,75,0.15);color:var(--gold)}
 .tag-red{background:rgba(239,68,68,0.15);color:#ef4444}
+.tag-purple{background:rgba(168,85,247,0.15);color:#a855f7}
 .footer{text-align:center;padding:24px 5%;border-top:1px solid var(--border);color:var(--text3);font-size:0.78rem}
 .hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer;background:none;border:none;padding:4px}
 .hamburger span{display:block;width:20px;height:2px;background:var(--text);border-radius:2px}
@@ -91,7 +91,11 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:
     <li><a href="#" onclick="scrollToSection('process')">审计流程</a></li>
     <li><a href="#" onclick="scrollToSection('accounts')">科目审计</a></li>
     <li><a href="#" onclick="scrollToSection('tools')">审计工具</a></li>
+    <li><a href="#" onclick="scrollToSection('wp')">底稿模板</a></li>
+    <li><a href="#" onclick="scrollToSection('adjust')">调整分录</a></li>
     <li><a href="#" onclick="scrollToSection('standards')">准则速查</a></li>
+    <li><a href="#" onclick="scrollToSection('industry')">行业要点</a></li>
+    <li><a href="#" onclick="scrollToSection('issues')">常见问题</a></li>
     <li><a href="#" onclick="scrollToSection('glossary')">术语</a></li>
     <li><a href="#" onclick="scrollToSection('checklist')">Checklist</a></li>
   </ul>
@@ -99,12 +103,16 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:
 
 <section class="hero">
   <h1>审计<span>工作台</span></h1>
-  <p>审计流程 · 各科目审计程序 · 重要性计算器 · 审计准则 · 底稿模板 · 中英术语</p>
+  <p>审计流程 · 各科目审计程序 · 重要性计算器 · 底稿模板 · 调整分录 · 准则速查 · 行业要点 · 术语</p>
   <div class="module-grid">
     <div class="module-card" onclick="scrollToSection('process')"><div class="icon">📋</div><h3>审计流程</h3><p>从计划到出具报告的完整流程</p></div>
     <div class="module-card" onclick="scrollToSection('accounts')"><div class="icon">📊</div><h3>科目审计</h3><p>各会计科目审计程序速查</p></div>
     <div class="module-card" onclick="scrollToSection('tools')"><div class="icon">🧮</div><h3>审计工具</h3><p>重要性、风险模型、样本量</p></div>
+    <div class="module-card" onclick="scrollToSection('wp')"><div class="icon">📁</div><h3>底稿模板</h3><p>底稿索引结构参考</p></div>
+    <div class="module-card" onclick="scrollToSection('adjust')"><div class="icon">✏️</div><h3>调整分录</h3><p>常见审计调整分录</p></div>
     <div class="module-card" onclick="scrollToSection('standards')"><div class="icon">📜</div><h3>准则速查</h3><p>审计准则核心要点</p></div>
+    <div class="module-card" onclick="scrollToSection('industry')"><div class="icon">🏭</div><h3>行业要点</h3><p>各行业审计特殊考虑</p></div>
+    <div class="module-card" onclick="scrollToSection('issues')"><div class="icon">⚠️</div><h3>常见问题</h3><p>审计质量问题及防范</p></div>
     <div class="module-card" onclick="scrollToSection('glossary')"><div class="icon">📖</div><h3>审计术语</h3><p>中英对照 + 解释</p></div>
     <div class="module-card" onclick="scrollToSection('checklist')"><div class="icon">✅</div><h3>Checklist</h3><p>年审/预审准备清单</p></div>
   </div>
@@ -135,9 +143,29 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:
   <div style="max-width:600px;margin:0 auto" id="toolContent"></div>
 </section>
 
+<section class="section" id="wp">
+  <div class="section-title"><h2>底稿<span>模板</span></h2><p>常用审计底稿索引结构与编制要点</p></div>
+  <div id="wpContent" class="content-area"></div>
+</section>
+
+<section class="section" id="adjust">
+  <div class="section-title"><h2>审计调整<span>分录</span></h2><p>常见的审计调整与重分类分录参考</p></div>
+  <div id="adjustContent" class="content-area"></div>
+</section>
+
 <section class="section" id="standards">
   <div class="section-title"><h2>审计准则<span>速查</span></h2><p>中国注册会计师审计准则核心要点</p></div>
   <div class="content-area" id="standardsContent"></div>
+</section>
+
+<section class="section" id="industry">
+  <div class="section-title"><h2>行业审计<span>要点</span></h2><p>不同行业的审计特殊考虑和关注重点</p></div>
+  <div id="industryContent" class="content-area"></div>
+</section>
+
+<section class="section" id="issues">
+  <div class="section-title"><h2>常见审计<span>问题</span></h2><p>各级复核中常见质量问题及防范建议</p></div>
+  <div id="issuesContent" class="content-area"></div>
 </section>
 
 <section class="section" id="glossary">
@@ -428,6 +456,86 @@ function calcRisk() {
   document.getElementById('drInterpret').textContent = `DR = AR / (IR × CR) = ${ar*100}% / (${ir*100}% × ${cr*100}%)`;
 }
 
+const wpData = [
+  { idx: 'A', name: '流动资产类', items: ['A1 货币资金底稿（现金盘点表、银行函证、余额调节表）', 'A2 应收账款底稿（函证控制、账龄分析、坏账测试）', 'A3 应收票据底稿（票据盘点、背书、贴现检查）', 'A4 预付款项底稿（账龄分析、期后结算检查）', 'A5 其他应收款底稿（明细检查、坏账测试）', 'A6 存货底稿（监盘记录、跌价测试、成本计算）'] },
+  { idx: 'B', name: '非流动资产类', items: ['B1 固定资产底稿（抽盘记录、折旧测试、减值测试）', 'B2 在建工程底稿（进度检查、利息资本化测试）', 'B3 无形资产底稿（摊销测试、减值测试）', 'B4 长期股权投资底稿（权益法/成本法测试）', 'B5 投资性房地产底稿（公允价值/成本模式检查）'] },
+  { idx: 'C', name: '负债类', items: ['C1 应付账款底稿（函证、截止性测试、未入账负债搜索）', 'C2 应付票据底稿（核对、到期检查）', 'C3 合同负债/预收款项底稿（期后结转检查）', 'C4 应付职工薪酬底稿（计提和支付测试）', 'C5 应交税费底稿（各税种计算检查）', 'C6 其他应付款底稿（明细检查、期后支付）'] },
+  { idx: 'D', name: '权益类', items: ['D1 实收资本底稿（验资报告核对、本期变动检查）', 'D2 资本公积底稿（形成和变动检查）', 'D3 盈余公积底稿（计提和使用检查）', 'D4 未分配利润底稿（利润分配勾稽检查）'] },
+  { idx: 'E', name: '损益类', items: ['E1 营业收入底稿（截止性测试、细节测试、分析程序）', 'E2 营业成本底稿（成本计算、配比检查）', 'E3 销售费用底稿（明细分析、截止测试）', 'E4 管理费用底稿（明细分析、截止测试）', 'E5 财务费用底稿（利息测试、汇兑损益检查）', 'E6 所得税费用底稿（递延税项、纳税调整）'] },
+  { idx: 'F', name: '综合类', items: ['F1 现金流量表底稿（各项现金流勾稽核对）', 'F2 关联方交易底稿（关联方识别、交易检查）', 'F3 期后事项底稿（期后事项检查程序）', 'F4 持续经营底稿（持续经营假设评估）', 'F5 或有事项底稿（诉讼、担保等检查）'] },
+  { idx: 'G', name: '完成阶段', items: ['G1 审计差异汇总表（调整分录汇总、未更正错报汇总）', 'G2 审计总结（审计策略执行情况总结）', 'G3 管理层声明书（取得并归档）', 'G4 审计报告（意见类型确定、报告签发）', 'G5 底稿归档（60天内归档检查）'] }
+];
+
+function renderWP() {
+  document.getElementById('wpContent').innerHTML = wpData.map(g => `
+    <div class="content-card">
+      <h3><span class="tag tag-purple">${g.idx}</span> ${g.name}</h3>
+      <ul>${g.items.map(i => `<li>${i}</li>`).join('')}</ul>
+    </div>`).join('');
+}
+
+const adjustingData = [
+  { type: '收入跨期调整', entries: [
+    '借：营业收入（主营业务收入） / 贷：合同负债（提前确认的收入调至下一期）',
+    '借：应收账款 / 贷：营业收入（应确认为当期但未入账的收入）',
+    '借：合同负债 / 贷：营业收入（已满足收入确认条件但仍在合同负债挂账）'
+  ]},
+  { type: '费用跨期调整', entries: [
+    '借：预付款项 / 贷：管理费用/销售费用（将预付性质的费用调至下一期）',
+    '借：管理费用/销售费用 / 贷：其他应付款（当期已发生但未入账的费用）',
+    '借：管理费用——审计费 / 贷：预付账款——审计费（预提费用实际发生）'
+  ]},
+  { type: '应收款项减值', entries: [
+    '借：信用减值损失 / 贷：坏账准备（补提应收账款/其他应收款坏账准备）',
+    '借：坏账准备 / 贷：信用减值损失（冲回多提的坏账准备）',
+    '借：坏账准备 / 贷：应收账款（实际发生坏账核销）'
+  ]},
+  { type: '存货跌价准备', entries: [
+    '借：资产减值损失 / 贷：存货跌价准备（补提存货跌价准备）',
+    '借：存货跌价准备 / 贷：资产减值损失（可变现净值回升，冲回）',
+    '借：主营业务成本 / 贷：库存商品（调整存货成本结转差异）'
+  ]},
+  { type: '折旧与摊销调整', entries: [
+    '借：管理费用/销售费用/制造费用 / 贷：累计折旧（补提固定资产折旧）',
+    '借：管理费用 / 贷：累计摊销（补提无形资产摊销）',
+    '借：制造费用——折旧费 / 贷：累计折旧（生产设备折旧补提）'
+  ]},
+  { type: '重分类调整', entries: [
+    '借：其他应收款 / 贷：其他应付款（同一往来方余额重分类）',
+    '借：一年内到期的非流动负债 / 贷：长期借款（一年内到期部分重分类）',
+    '借：应收账款 / 贷：合同负债（应收账款贷方余额重分类）',
+    '借：其他流动资产 / 贷：应交税费（多交税费重分类）'
+  ]},
+  { type: '资产减值（长期资产）', entries: [
+    '借：资产减值损失 / 贷：固定资产减值准备（固定资产减值测试补提）',
+    '借：资产减值损失 / 贷：无形资产减值准备（无形资产减值补提）',
+    '借：资产减值损失 / 贷：长期股权投资减值准备（长投减值补提，不得转回）'
+  ]},
+  { type: '税务调整', entries: [
+    '借：所得税费用 / 贷：应交税费——应交所得税（补计提当期所得税）',
+    '借：递延所得税资产 / 贷：所得税费用（可抵扣暂时性差异，如坏账准备/减值准备）',
+    '借：所得税费用 / 贷：递延所得税负债（应纳税暂时性差异，如公允价值变动）',
+    '借：应交税费——应交增值税 / 贷：主营业务收入（增值税调整）'
+  ]},
+  { type: '股份支付调整', entries: [
+    '借：管理费用 / 贷：资本公积——其他资本公积（权益结算的股份支付）',
+    '借：管理费用 / 贷：应付职工薪酬（现金结算的股份支付）'
+  ]},
+  { type: '合并调整', entries: [
+    '借：投资收益 / 贷：长期股权投资（权益法下子公司净利润调整）',
+    '借：营业收入 / 贷：营业成本 / 贷：存货（内部交易未实现利润抵销）',
+    '借：应付账款 / 贷：应收账款（内部往来抵销）'
+  ]}
+];
+
+function renderAdjust() {
+  document.getElementById('adjustContent').innerHTML = adjustingData.map(g => `
+    <div class="content-card">
+      <h3><span class="tag tag-gold">调整</span> ${g.type}</h3>
+      <ul>${g.entries.map(e => `<li><code style="color:var(--gold);font-size:0.8rem">${e}</code></li>`).join('')}</ul>
+    </div>`).join('');
+}
+
 const standardsData = [
   { id: '1101', name: 'CAS 1101 — 财务报表审计的目标和一般原则', key: '审计目标是对财务报表不存在重大错报获取合理保证；合理保证是高水平的保证但不是绝对保证' },
   { id: '1111', name: 'CAS 1111 — 审计业务约定书', key: '审计业务约定书是记载双方权利义务的法律文件；需在开始审计前签署；内容包括审计目标、范围、责任、报告形式等' },
@@ -458,6 +566,108 @@ function renderStandards() {
     </div>`).join('');
 }
 
+const industryData = [
+  { name: '🏭 制造业', points: [
+    '存货监盘为重点——需关注库龄、呆滞品、跌价测试（可变现净值）',
+    '成本核算复杂——检查料工费归集与分配方法（品种法/分批法/分步法）',
+    '收入确认时点——以客户签收/验收为准，关注附有退货条款的销售',
+    '固定资产比重大——关注折旧政策合理性、减值测试、资本化vs费用化',
+    '研发费用——关注资本化和费用化划分的合理性（研发阶段vs开发阶段）',
+    '关联交易——与供应商/客户的关联关系，交易价格公允性'
+  ]},
+  { name: '🏗️ 房地产', points: [
+    '收入确认——以客户验收交付为时点，关注预售款与合同负债的结转',
+    '土地增值税——计提和清算是否正确，影响利润的重大事项',
+    '借款费用资本化——资本化时点和金额的合理性（专门借款vs一般借款）',
+    '存货（开发成本/开发产品）——大额资产减值测试至关重要',
+    '关联方交易——与施工方/材料商的关联关系，是否存在利益输送',
+    '现金流——关注经营活动现金流与收入确认的匹配性'
+  ]},
+  { name: '🏦 金融业（银行/保险/证券）', points: [
+    '信用风险与预期信用损失模型（ECL）——关键假设（PD/LGD/EAD）的合理性',
+    '贷款五级分类——分类是否准确、拨备计提是否充分',
+    '金融工具估值——公允价值层级和估值方法（盯市/盯模）',
+    '表外业务——信用证、担保、未使用的授信额度等',
+    '监管指标——资本充足率、流动性覆盖率、偿付能力充足率等',
+    'IT审计——核心系统的ITGC、数据接口、自动控制'
+  ]},
+  { name: '💻 互联网/科技', points: [
+    '收入确认复杂——多重履约义务、可变对价、总额法vs净额法（代理人vs主要责任人）',
+    '研发支出——资本化和费用化划分，研发项目阶段判断',
+    '数据资产——数据合规和隐私保护（个保法影响）',
+    'IT审计地位重要——ITGC、系统自动控制、数据接口、日志审计',
+    '股权激励——股份支付费用的计算（期权定价模型：BSM/二叉树）',
+    '用户指标——MAU/DAU、用户获取成本、用户生命周期价值等非财务信息分析'
+  ]},
+  { name: '🛒 零售/消费品', points: [
+    '收入截止性——关注退货/折扣/促销/积分兑换的处理',
+    '存货管理——多门店/多仓库的库存盘点和调拨，关注损耗率',
+    '加盟vs直营——加盟费、特许权使用费的确认，加盟店收入的真实性',
+    '销售费用——广告费和促销费用的准确归集和截止性测试',
+    '电商渠道——电商平台对账、平台费用、刷单风险识别',
+    '关联方——与供应商/加盟商的关联关系，交易价格公允性'
+  ]},
+  { name: '⚡ 新能源', points: [
+    '补贴收入——政府补贴的确认时点和分类（与资产相关vs与收益相关）',
+    '产能爬坡——产能利用率、良品率对成本的影响',
+    '研发投入——技术迭代快，研发支出资本化和费用化判断',
+    '存货——原材料价格波动（碳酸锂、硅料等），跌价测试难度大',
+    '长期资产——产能扩张带来的固定资产/在建工程规模大，减值测试关键',
+    '海外业务——跨境税务、外汇风险、贸易政策影响'
+  ]}
+];
+
+function renderIndustry() {
+  document.getElementById('industryContent').innerHTML = industryData.map(ind => `
+    <div class="content-card">
+      <h3>${ind.name}</h3>
+      <ul>${ind.points.map(p => `<li>${p}</li>`).join('')}</ul>
+    </div>`).join('');
+}
+
+const auditIssuesData = [
+  { phase: '📄 底稿编制问题', items: [
+    '底稿索引不清，未按要求编制交叉索引（缺少从审计计划到底稿的追溯）',
+    '审计程序未完整记录，缺乏执行痕迹（做了但没写等于没做）',
+    '审计结论与审计证据不匹配（证据支持不了结论）',
+    '底稿归档不及时，超过报告日后60天归档期限',
+    '三级复核记录不完整或流于形式（复核意见未在底稿中体现）',
+    '底稿模板化严重，未根据被审计单位实际情况调整'
+  ]},
+  { phase: '🔍 程序执行问题', items: [
+    '函证未保持控制（回函由客户转交、未验证发函地址真实性）',
+    '替代程序不充分（仅口头询问未获取书面证据）',
+    '存货监盘时抽盘比例不足（一般应覆盖>30%的金额）',
+    '截止性测试范围不够（仅测试前后各一周，应覆盖足够期间）',
+    '分析性程序仅罗列数据未做深入分析（缺乏预期和结论）',
+    'IT审计缺失或流于形式（未测试系统控制的有效性）'
+  ]},
+  { phase: '📎 审计证据问题', items: [
+    '未获取外部第三方证据，过度依赖内部证据（如仅凭管理层声明确认事项）',
+    '对异常或矛盾证据未追查到底（如回函地址不一致、金额有差异）',
+    '管理层声明书替代实质性程序（声明书不能替代其他审计程序）',
+    '证据日期早于或晚于审计期间未说明原因和影响',
+    '未获取重要合同/协议原件，复印件未与原件核对',
+    '证据之间缺乏逻辑联系，无法形成证据链'
+  ]},
+  { phase: '⚖️ 判断与结论问题', items: [
+    '重要性水平的确定缺乏充分依据（直接套用百分比，未说明合理性）',
+    '对舞弊风险信号不敏感（如收入异常增长、关联交易异常）',
+    '关键审计事项的描述照搬模板，缺乏被审计单位个性化信息',
+    '对持续经营假设的评估不充分（未考虑债务违约、连续亏损等迹象）',
+    '审计意见类型选择不当（如应出具保留意见却出具无保留意见）',
+    '未更正错报的重要性评估不合理（未考虑错报的累积影响）'
+  ]}
+];
+
+function renderIssues() {
+  document.getElementById('issuesContent').innerHTML = auditIssuesData.map(g => `
+    <div class="content-card">
+      <h3>${g.phase}</h3>
+      <ul>${g.items.map(i => `<li>${i}</li>`).join('')}</ul>
+    </div>`).join('');
+}
+
 const glossaryData = [
   { en: 'Materiality', cn: '重要性', def: '财务报表错报的严重程度足以影响使用者的经济决策。审计师需确定整体重要性（PM）、实际执行重要性（TE）和明显微小错报（SAD）。' },
   { en: 'Audit Risk', cn: '审计风险', def: '财务报表存在重大错报而审计师发表不恰当审计意见的风险。审计风险 = 固有风险 × 控制风险 × 检查风险。' },
@@ -482,7 +692,9 @@ const glossaryData = [
   { en: 'Modified Opinion', cn: '非无保留意见', def: '包括保留意见、否定意见和无法表示意见。当财务报表存在重大错报或审计范围受限时出具。' },
   { en: 'Key Audit Matters', cn: '关键审计事项', def: '审计师认为本期审计中最为重要的事项。在审计报告中单独列示。适用于上市公司审计。' },
   { en: 'Walk-Through Test', cn: '穿行测试', def: '选取一笔交易从开始到结束追踪其在整个业务流程中的处理过程，以了解内部控制的设计和执行。' },
-  { en: 'Roll-Forward', cn: '滚存测试', def: '将期中测试的结论延伸到期末的程序。通过测试期中到期末之间的交易来更新审计证据。' }
+  { en: 'Roll-Forward', cn: '滚存测试', def: '将期中测试的结论延伸到期末的程序。通过测试期中到期末之间的交易来更新审计证据。' },
+  { en: 'Substantive Analytical Procedures', cn: '实质性分析程序', def: '对财务信息与非财务信息之间的关系或趋势进行分析，以识别异常波动，作为细节测试的补充。' },
+  { en: 'Dual-Purpose Test', cn: '双重目的测试', def: '同时测试控制运行有效性和发现认定层次重大错报的审计程序。提高审计效率。' }
 ];
 
 function renderGlossary() {
@@ -542,7 +754,11 @@ renderProcess();
 renderAccountNav();
 renderAccount();
 renderTools();
+renderWP();
+renderAdjust();
 renderStandards();
+renderIndustry();
+renderIssues();
 renderGlossary();
 renderChecklist();
 </script>
